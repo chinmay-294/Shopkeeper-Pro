@@ -1,0 +1,18 @@
+{
+  "name": "shopkeeper-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Shopkeeper Management System with React, Node.js, Express, Prisma, and SQLite",
+  "scripts": {
+    "install:backend": "npm --prefix backend install",
+    "install:frontend": "npm --prefix frontend install",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "setup:env": "node -e \"const fs=require('fs'); ['backend','frontend'].forEach(d=>{if(!fs.existsSync(d+'/.env')&&fs.existsSync(d+'/.env.example')){fs.copyFileSync(d+'/.env.example',d+'/.env');console.log('Created '+d+'/.env');}});\"",
+    "setup": "npm run setup:env && npm run install:all",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend start",
+    "build:frontend": "npm --prefix frontend run build",
+    "dev": "node -e \"const {spawn}=require('child_process'); const opts={stdio:'inherit',shell:true}; const b=spawn('npm',['--prefix','backend','run','dev'],opts); const f=spawn('npm',['--prefix','frontend','run','dev'],opts); process.on('SIGINT',()=>{b.kill();f.kill();process.exit();});\""
+  }
+}
